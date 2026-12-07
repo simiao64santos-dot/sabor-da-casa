@@ -92,7 +92,8 @@ header{position:sticky;top:0;z-index:60;background:rgba(253,247,238,.86);backdro
 .hero-foto .emoji{font-size:clamp(90px,14vw,158px)}
 .foto img,.prato-emoji img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;z-index:1;position:relative}
 .float-card{position:absolute;left:-14px;bottom:26px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 18px 40px -18px rgba(43,33,24,.45);display:flex;align-items:center;gap:12px;animation:floaty 4.5s ease-in-out infinite}
-.float-card .ico{width:42px;height:42px;border-radius:12px;background:rgba(74,107,62,.14);display:grid;place-items:center;font-size:20px}
+.float-card .ico{width:42px;height:42px;border-radius:12px;background:rgba(74,107,62,.14);display:grid;place-items:center;font-size:20px;overflow:hidden}
+.float-card .ico img { width: 100%; height: 100%; object-fit: cover; }
 .float-card b{display:block;font-size:.9rem;line-height:1.2}
 .float-card small{color:var(--cinza);font-size:.76rem}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
@@ -145,7 +146,7 @@ section{padding:clamp(52px,7vw,88px) 0}
 .stars{color:var(--amarelo);letter-spacing:2px;font-size:.95rem;margin-bottom:13px}
 .depo p{font-size:.95rem;color:#4A3E32;font-style:italic}
 .depo-autor{display:flex;align-items:center;gap:12px;margin-top:18px}
-.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#F2B441,#E08B3C);display:grid;place-items:center;font-weight:800;color:#3A2A08;font-size:.9rem}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#F2B441,#E08B3C);display:grid;place-items:center;font-weight:800;color:#3A2A08;font-size:.9rem;object-fit:cover;}
 .depo-autor b{display:block;font-size:.9rem}
 .depo-autor small{color:var(--cinza);font-size:.78rem}
 .info{background:var(--creme2);border-block:1px solid rgba(43,33,24,.07)}
@@ -375,9 +376,13 @@ footer .logo small{color:#8C7E6E}
       </div>
     </div>
     <div class="hero-visual">
-      <div class="foto hero-foto" id="hero-foto"><span class="emoji">🍛</span></div>
+      <!-- FOTO PRINCIPAL DO HERO ATUALIZADA -->
+      <div class="foto hero-foto" id="hero-foto">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" alt="Prato caseiro">
+      </div>
       <div class="float-card">
-        <span class="ico">🔥</span>
+        <!-- ÍCONE DO CARD FLUTUANTE ATUALIZADO -->
+        <span class="ico"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=150&auto=format&fit=crop" alt="Prato do dia"></span>
         <div><b>Prato do dia</b><small id="txt-prato-dia">Feijoada completa — R$ 39</small></div>
       </div>
     </div>
@@ -433,17 +438,29 @@ footer .logo small{color:#8C7E6E}
       <div class="depo">
         <div class="stars">★★★★★</div>
         <p>"Peço quase todo dia no trabalho. A marmita grande serve eu e meu marido, e o tempero é igualzinho ao da minha mãe."</p>
-        <div class="depo-autor"><div class="avatar">CM</div><div><b>Camila Moreira</b><small>Cliente desde 2022</small></div></div>
+        <div class="depo-autor">
+          <!-- FOTO DA CAMILA -->
+          <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop" alt="Camila Moreira">
+          <div><b>Camila Moreira</b><small>Cliente desde 2022</small></div>
+        </div>
       </div>
       <div class="depo">
         <div class="stars">★★★★★</div>
         <p>"A feijoada de sábado é outro nível. Chega quente, bem embalada e o preço é justo. Virou tradição em casa."</p>
-        <div class="depo-autor"><div class="avatar">RS</div><div><b>Rodrigo Santos</b><small>Centro</small></div></div>
+        <div class="depo-autor">
+          <!-- FOTO DO RODRIGO -->
+          <img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" alt="Rodrigo Santos">
+          <div><b>Rodrigo Santos</b><small>Centro</small></div>
+        </div>
       </div>
       <div class="depo">
         <div class="stars">★★★★★</div>
         <p>"Sou vegetariana e finalmente achei um lugar que não trata opção veg como favor. A marmita de grão-de-bico é incrível."</p>
-        <div class="depo-autor"><div class="avatar">JL</div><div><b>Juliana Lima</b><small>Vila Nova</small></div></div>
+        <div class="depo-autor">
+          <!-- FOTO DA JULIANA -->
+          <img class="avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&auto=format&fit=crop" alt="Juliana Lima">
+          <div><b>Juliana Lima</b><small>Vila Nova</small></div>
+        </div>
       </div>
     </div>
   </div>
@@ -698,29 +715,30 @@ const CONFIG_INICIAL = {
   pratoDia: 'Feijoada completa — R$ 39'
 };
 
+// AQUI ESTÃO AS FOTOS DO CARDÁPIO (Substitua os links pelas suas fotos)
 const MENU_PADRAO = [
-  { id:1,cat:'marmitas',nome:'Marmita P',desc:'Arroz, feijão, 1 mistura, salada e farofa',preco:22.00,emoji:'🍱',img:'' },
-  { id:2,cat:'marmitas',nome:'Marmita M',desc:'Arroz, feijão, 2 misturas, salada e farofa',preco:28.00,emoji:'🍛',img:'',tag:'Mais pedida',destaque:true },
-  { id:3,cat:'marmitas',nome:'Marmita G',desc:'Arroz, feijão, 3 misturas, 2 acompanhamentos',preco:34.00,emoji:'🍲',img:'' },
-  { id:4,cat:'marmitas',nome:'Marmita Fit',desc:'Arroz integral, frango grelhado e legumes no vapor',preco:30.00,emoji:'🥗',img:'',tag:'Saudável' },
-  { id:5,cat:'marmitas',nome:'Marmita Vegana',desc:'Arroz, feijão, grão-de-bico temperado e legumes assados',preco:26.00,emoji:'🥦',img:'' },
-  { id:6,cat:'executivos',nome:'Feijoada Completa',desc:'Feijoada, arroz, couve refogada, farofa e laranja',preco:39.00,emoji:'🫘',img:'',tag:'Sábado',destaque:true },
-  { id:7,cat:'executivos',nome:'Bife à Parmegiana',desc:'Bife empanado, molho de tomate, queijo, arroz e fritas',preco:42.00,emoji:'🥩',img:'' },
-  { id:8,cat:'executivos',nome:'Strogonoff de Frango',desc:'Frango cremoso, arroz branco e batata palha',preco:34.00,emoji:'🍄',img:'' },
-  { id:9,cat:'executivos',nome:'Costelinha com Mandioca',desc:'Costelinha cozida lentamente, mandioca e arroz',preco:44.00,emoji:'🍖',img:'' },
-  { id:10,cat:'executivos',nome:'Frango à Passarinho',desc:'Frango frito crocante, arroz, feijão e salada',preco:36.00,emoji:'🍗',img:'' },
-  { id:11,cat:'porcoes',nome:'Batata Frita',desc:'Porção individual, crocante e sequinha',preco:18.00,emoji:'🍟',img:'' },
-  { id:12,cat:'porcoes',nome:'Frango à Passarinho (porção)',desc:'Serve 2 pessoas, com alho e limão',preco:32.00,emoji:'🍗',img:'' },
-  { id:13,cat:'porcoes',nome:'Bolinho de Bacalhau',desc:'8 unidades com aioli de limão',preco:26.00,emoji:'🐟',img:'' },
-  { id:14,cat:'porcoes',nome:'Pastel de Carne',desc:'6 unidades fritas na hora',preco:20.00,emoji:'🥟',img:'' },
-  { id:15,cat:'bebidas',nome:'Refrigerante Lata',desc:'Coca-Cola, Guaraná ou Fanta — 350ml',preco:6.00,emoji:'🥤',img:'' },
-  { id:16,cat:'bebidas',nome:'Suco Natural 500ml',desc:'Laranja, limão ou maracujá, feito na hora',preco:9.00,emoji:'🧃',img:'' },
-  { id:17,cat:'bebidas',nome:'Água Mineral 500ml',desc:'Com ou sem gás',preco:4.00,emoji:'💧',img:'' },
-  { id:18,cat:'bebidas',nome:'Cerveja Long Neck',desc:'Gelada, 355ml',preco:10.00,emoji:'🍺',img:'' },
-  { id:19,cat:'sobremesas',nome:'Pudim de Leite',desc:'Fatia generosa com calda de caramelo',preco:8.00,emoji:'🍮',img:'',destaque:true },
-  { id:20,cat:'sobremesas',nome:'Bolo de Cenoura',desc:'Fatia com cobertura de chocolate',preco:9.00,emoji:'🍰',img:'' },
-  { id:21,cat:'sobremesas',nome:'Brigadeiro Gourmet',desc:'Unidade, chocolate belga',preco:5.00,emoji:'🍫',img:'' },
-  { id:22,cat:'sobremesas',nome:'Açaí 300ml',desc:'Com granola e banana',preco:16.00,emoji:'🫐',img:'' }
+  { id:1,cat:'marmitas',nome:'Marmita P',desc:'Arroz, feijão, 1 mistura, salada e farofa',preco:22.00,emoji:'🍱',img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=500&auto=format&fit=crop' },
+  { id:2,cat:'marmitas',nome:'Marmita M',desc:'Arroz, feijão, 2 misturas, salada e farofa',preco:28.00,emoji:'🍛',img:'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=500&auto=format&fit=crop',tag:'Mais pedida',destaque:true },
+  { id:3,cat:'marmitas',nome:'Marmita G',desc:'Arroz, feijão, 3 misturas, 2 acompanhamentos',preco:34.00,emoji:'🍲',img:'https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=500&auto=format&fit=crop' },
+  { id:4,cat:'marmitas',nome:'Marmita Fit',desc:'Arroz integral, frango grelhado e legumes no vapor',preco:30.00,emoji:'🥗',img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=500&auto=format&fit=crop',tag:'Saudável' },
+  { id:5,cat:'marmitas',nome:'Marmita Vegana',desc:'Arroz, feijão, grão-de-bico temperado e legumes assados',preco:26.00,emoji:'🥦',img:'https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?q=80&w=500&auto=format&fit=crop' },
+  { id:6,cat:'executivos',nome:'Feijoada Completa',desc:'Feijoada, arroz, couve refogada, farofa e laranja',preco:39.00,emoji:'🫘',img:'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?q=80&w=500&auto=format&fit=crop',tag:'Sábado',destaque:true },
+  { id:7,cat:'executivos',nome:'Bife à Parmegiana',desc:'Bife empanado, molho de tomate, queijo, arroz e fritas',preco:42.00,emoji:'🥩',img:'https://images.unsplash.com/photo-1544025162-8111937c1141?q=80&w=500&auto=format&fit=crop' },
+  { id:8,cat:'executivos',nome:'Strogonoff de Frango',desc:'Frango cremoso, arroz branco e batata palha',preco:34.00,emoji:'🍄',img:'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=500&auto=format&fit=crop' },
+  { id:9,cat:'executivos',nome:'Costelinha com Mandioca',desc:'Costelinha cozida lentamente, mandioca e arroz',preco:44.00,emoji:'🍖',img:'https://images.unsplash.com/photo-1544025162-8111937c1141?q=80&w=500&auto=format&fit=crop' },
+  { id:10,cat:'executivos',nome:'Frango à Passarinho',desc:'Frango frito crocante, arroz, feijão e salada',preco:36.00,emoji:'🍗',img:'https://images.unsplash.com/photo-1626509653295-69d5c3d5a0c0?q=80&w=500&auto=format&fit=crop' },
+  { id:11,cat:'porcoes',nome:'Batata Frita',desc:'Porção individual, crocante e sequinha',preco:18.00,emoji:'🍟',img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=500&auto=format&fit=crop' },
+  { id:12,cat:'porcoes',nome:'Frango à Passarinho (porção)',desc:'Serve 2 pessoas, com alho e limão',preco:32.00,emoji:'🍗',img:'https://images.unsplash.com/photo-1626509653295-69d5c3d5a0c0?q=80&w=500&auto=format&fit=crop' },
+  { id:13,cat:'porcoes',nome:'Bolinho de Bacalhau',desc:'8 unidades com aioli de limão',preco:26.00,emoji:'🐟',img:'https://images.unsplash.com/photo-1625938145312-ca7c9dbf60f4?q=80&w=500&auto=format&fit=crop' },
+  { id:14,cat:'porcoes',nome:'Pastel de Carne',desc:'6 unidades fritas na hora',preco:20.00,emoji:'🥟',img:'https://images.unsplash.com/photo-1625938145312-ca7c9dbf60f4?q=80&w=500&auto=format&fit=crop' },
+  { id:15,cat:'bebidas',nome:'Refrigerante Lata',desc:'Coca-Cola, Guaraná ou Fanta — 350ml',preco:6.00,emoji:'🥤',img:'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?q=80&w=500&auto=format&fit=crop' },
+  { id:16,cat:'bebidas',nome:'Suco Natural 500ml',desc:'Laranja, limão ou maracujá, feito na hora',preco:9.00,emoji:'🧃',img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?q=80&w=500&auto=format&fit=crop' },
+  { id:17,cat:'bebidas',nome:'Água Mineral 500ml',desc:'Com ou sem gás',preco:4.00,emoji:'💧',img:'https://images.unsplash.com/photo-1523362628745-0c100150b504?q=80&w=500&auto=format&fit=crop' },
+  { id:18,cat:'bebidas',nome:'Cerveja Long Neck',desc:'Gelada, 355ml',preco:10.00,emoji:'🍺',img:'https://images.unsplash.com/photo-1608270586620-248524c67de9?q=80&w=500&auto=format&fit=crop' },
+  { id:19,cat:'sobremesas',nome:'Pudim de Leite',desc:'Fatia generosa com calda de caramelo',preco:8.00,emoji:'🍮',img:'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?q=80&w=500&auto=format&fit=crop',destaque:true },
+  { id:20,cat:'sobremesas',nome:'Bolo de Cenoura',desc:'Fatia com cobertura de chocolate',preco:9.00,emoji:'🍰',img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=500&auto=format&fit=crop' },
+  { id:21,cat:'sobremesas',nome:'Brigadeiro Gourmet',desc:'Unidade, chocolate belga',preco:5.00,emoji:'🍫',img:'https://images.unsplash.com/photo-1548907040-4baa42d10919?q=80&w=500&auto=format&fit=crop' },
+  { id:22,cat:'sobremesas',nome:'Açaí 300ml',desc:'Com granola e banana',preco:16.00,emoji:'🫐',img:'https://images.unsplash.com/photo-1590301157890-4810ed352733?q=80&w=500&auto=format&fit=crop' }
 ];
 const CATEGORIAS_PADRAO = [
   { id:'marmitas',nome:'Marmitas' },
@@ -1354,46 +1372,41 @@ function renderAdminCategorias() {
     <div class="admin-card">
       <div class="admin-row">
         <input type="text" class="in-nome" value="${c.nome}" onchange="CATEGORIAS[${i}].nome = this.value" placeholder="Nome da categoria">
-        <input type="text" class="in-nome" value="${c.id}" ${['marmitas','executivos','porcoes','bebidas','sobremesas'].includes(c.id) ? 'readonly style="opacity:0.5"' : ''} onchange="CATEGORIAS[${i}].id = this.value" placeholder="ID único">
+        <input type="text" class="in-nome" value="${c.id}" disabled style="opacity:.5" placeholder="ID (não editável)">
         <button class="btn-admin btn-del" onclick="deletarCategoria(${i})">Excluir</button>
       </div>
     </div>
   `).join('');
 }
 
-function deletarCategoria(i) {
-  const cat = CATEGORIAS[i];
-  if (!cat) return;
-  const pratos = MENU.filter(p => p.cat === cat.id);
-  if (pratos.length > 0) {
-    if (!confirm(`Existem ${pratos.length} prato(s) nesta categoria. Excluir mesmo assim? Os pratos ficarão órfãos.`)) return;
-    const destino = CATEGORIAS.find((_, idx) => idx !== i);
-    if (destino) MENU.forEach(p => { if (p.cat === cat.id) p.cat = destino.id; });
-    localStorage.setItem('menu_custom', JSON.stringify(MENU));
-  } else {
-    if (!confirm("Excluir esta categoria?")) return;
-  }
-  CATEGORIAS.splice(i, 1);
+function deletarCategoria(index) {
+  if(CATEGORIAS.length <= 1) { toast('⚠️ Mantenha pelo menos uma categoria'); return; }
+  if(!confirm('Excluir categoria? Os pratos desta categoria ficarão sem categoria.')) return;
+  const catId = CATEGORIAS[index].id;
+  CATEGORIAS.splice(index, 1);
+  MENU.forEach(p => { if(p.cat === catId) p.cat = CATEGORIAS[0].id; });
   localStorage.setItem('cats_custom', JSON.stringify(CATEGORIAS));
-  if (!CATEGORIAS.find(c => c.id === catAtiva)) catAtiva = CATEGORIAS[0]?.id || '';
+  localStorage.setItem('menu_custom', JSON.stringify(MENU));
   renderAdminCategorias();
-  renderAdminDashboard();
+  renderAdminMenu();
   renderChips();
   renderMenu();
   toast('🗑️ Categoria excluída');
 }
 
 function addNovaCategoria() {
-  const novoId = 'cat_' + Math.floor(Math.random() * 10000);
-  CATEGORIAS.push({ id: novoId, nome: 'Nova Categoria' });
+  const nome = prompt("Nome da nova categoria:");
+  if (!nome) return;
+  const id = nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  if (CATEGORIAS.find(c => c.id === id)) { toast('❌ Já existe'); return; }
+  CATEGORIAS.push({ id, nome });
   localStorage.setItem('cats_custom', JSON.stringify(CATEGORIAS));
   renderAdminCategorias();
-  renderAdminDashboard();
   renderChips();
   toast('✅ Categoria criada');
 }
 
-/* ============= ADMIN — CONFIGURAÇÕES ============= */
+/* ============= ADMIN — CONFIG ============= */
 function preencherConfig() {
   $('cfg-nome').value = CONFIG.nomeLoja;
   $('cfg-whatsapp').value = CONFIG.whatsapp;
@@ -1403,12 +1416,12 @@ function preencherConfig() {
   $('cfg-email').value = CONFIG.email;
   $('cfg-endereco').value = CONFIG.endereco;
   $('cfg-horario').value = CONFIG.horario;
-  $('cfg-prato-dia').value = CONFIG.pratoDia || '';
+  $('cfg-prato-dia').value = CONFIG.pratoDia;
 }
 
 function salvarConfiguracoes() {
-  CONFIG.nomeLoja = $('cfg-nome').value.trim() || 'Minha Loja';
-  CONFIG.whatsapp = $('cfg-whatsapp').value.replace(/\D/g, '') || CONFIG_INICIAL.whatsapp;
+  CONFIG.nomeLoja = $('cfg-nome').value.trim();
+  CONFIG.whatsapp = $('cfg-whatsapp').value.replace(/\D/g, '');
   CONFIG.taxaEntrega = parseNum($('cfg-taxa').value);
   CONFIG.freteGratis = parseNum($('cfg-frete').value);
   CONFIG.pedidoMinimo = parseNum($('cfg-minimo').value);
@@ -1416,124 +1429,71 @@ function salvarConfiguracoes() {
   CONFIG.endereco = $('cfg-endereco').value.trim();
   CONFIG.horario = $('cfg-horario').value.trim();
   CONFIG.pratoDia = $('cfg-prato-dia').value.trim();
-
-  localStorage.setItem('menu_custom', JSON.stringify(MENU));
   localStorage.setItem('config_custom', JSON.stringify(CONFIG));
-  localStorage.setItem('cats_custom', JSON.stringify(CATEGORIAS));
-  
   aplicarConfiguracoes();
-  renderDestaques();
-  renderChips();
-  renderMenu();
   renderCarrinho();
-  renderAdminDashboard();
   toast('✅ Configurações salvas');
 }
 
-/* ============= PUBLICAR ============= */
-function publicarNaNuvem() {
+/* ============= PUBLICAR NA NUVEM (FIREBASE) ============= */
+async function publicarNaNuvem() {
   if (!db) { toast('❌ Firebase não conectado'); return; }
-  $('msg-nuvem').textContent = "Salvando na nuvem...";
-  $('msg-nuvem').style.color = "#a0aec0";
-  db.collection("loja").doc("dados").set({
-    config: CONFIG,
-    menu: MENU,
-    categorias: CATEGORIAS,
-    atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
-  }).then(() => {
-    toast('☁️ Publicado na nuvem!');
-    $('msg-nuvem').textContent = "✅ Alterações publicadas para todos!";
-    $('msg-nuvem').style.color = "#38a169";
-    $('cloud-status').textContent = "● Sincronizado";
-  }).catch(error => {
-    console.error("Erro ao publicar: ", error);
-    let msg = "❌ Erro. ";
-    if (error.code === 'permission-denied') msg += "Verifique as regras do Firestore.";
-    else msg += error.message || 'Tente novamente.';
+  const btn = document.querySelector('#sec-nuvem .btn-export');
+  const msg = $('msg-nuvem');
+  btn.disabled = true; btn.textContent = 'Publicando…'; msg.textContent = '';
+  try {
+    await db.collection('loja').doc('dados').set({
+      menu: MENU,
+      categorias: CATEGORIAS,
+      config: CONFIG,
+      atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    msg.textContent = '✅ Publicado com sucesso! Todos os clientes verão as atualizações.';
+    toast('☁️ Publicado!');
+  } catch (err) {
+    console.error(err);
+    msg.textContent = '❌ Erro ao publicar: ' + err.message;
     toast('❌ Erro ao publicar');
-    $('msg-nuvem').textContent = msg;
-    $('msg-nuvem').style.color = "#e53e3e";
-  });
-}
-
-function carregarDoBanco() {
-  if (!db) {
-    aplicarTudo();
-    $('cloud-status').textContent = "● Modo local";
-    $('cloud-status').style.color = "#e53e3e";
-    return;
+  } finally {
+    btn.disabled = false; btn.textContent = '☁️ Publicar no Site (Tempo Real)';
   }
-  db.collection("loja").doc("dados").get().then(doc => {
-    if (doc.exists) {
-      const data = doc.data();
-      if (data.config) CONFIG = Object.assign({}, CONFIG_INICIAL, data.config);
-      if (Array.isArray(data.menu) && data.menu.length > 0) MENU = data.menu;
-      if (Array.isArray(data.categorias) && data.categorias.length > 0) CATEGORIAS = data.categorias;
-      localStorage.setItem('menu_custom', JSON.stringify(MENU));
-      localStorage.setItem('config_custom', JSON.stringify(CONFIG));
-      localStorage.setItem('cats_custom', JSON.stringify(CATEGORIAS));
-    }
-    if (!CATEGORIAS.find(c => c.id === catAtiva)) catAtiva = CATEGORIAS[0]?.id || '';
-    aplicarTudo();
-    $('cloud-status').textContent = "● Conectado";
-  }).catch(error => {
-    console.error("Erro ao carregar da nuvem: ", error);
-    aplicarTudo();
-    $('cloud-status').textContent = "● Modo local";
-    $('cloud-status').style.color = "#e53e3e";
-  });
 }
 
-function aplicarTudo() {
+/* ============= INIT ============= */
+document.addEventListener('DOMContentLoaded', async () => {
+  if($('ano')) $('ano').textContent = new Date().getFullYear();
+  
+  if (db) {
+    try {
+      const doc = await db.collection('loja').doc('dados').get();
+      if (doc.exists) {
+        const data = doc.data();
+        if (data.menu) MENU = data.menu;
+        if (data.categorias) CATEGORIAS = data.categorias;
+        if (data.config) CONFIG = Object.assign({}, CONFIG_INICIAL, data.config);
+        catAtiva = CATEGORIAS[0]?.id || '';
+      }
+    } catch(e) { console.log('Não foi possível carregar dados da nuvem, usando local.', e); }
+  }
+
   aplicarConfiguracoes();
-  renderDestaques();
   renderChips();
   renderMenu();
-  renderCarrinho();
+  renderDestaques();
   atualizarBadge();
-  renderAdminDashboard();
-}
 
-function atualizarStatus() {
-  const agora = new Date();
-  const dia = agora.getDay();
-  const h = agora.getHours() + agora.getMinutes() / 60;
-  let aberto = false;
-  if (dia !== 1) {
-    if (dia >= 2 && dia <= 5) aberto = (h >= 11 && h < 15) || (h >= 18 && h < 22);
-    else if (dia === 6) aberto = (h >= 11 && h < 16) || (h >= 18 && h < 23);
-    else if (dia === 0) aberto = (h >= 11 && h < 16);
+  const burger = $('burger'), links = $('links');
+  if (burger) burger.onclick = () => links.classList.toggle('on');
+  document.querySelectorAll('.links a').forEach(a => a.onclick = () => links.classList.remove('on'));
+  if ($('btnCart')) $('btnCart').onclick = abrirCarrinho;
+  if ($('adminTrigger')) $('adminTrigger').onclick = abrirAdmin;
+  
+  if ($('authForm')) $('authForm').addEventListener('submit', fazerLogin);
+  if ($('modalPix')) {
+    $('modalPix').addEventListener('click', (e) => { if(e.target === $('modalPix')) fecharModalPix(); });
   }
-  $('statusDot').classList.toggle('off', !aberto);
-  $('statusTxt').textContent = aberto ? 'Aberto agora' : 'Fechado no momento';
-}
-
-/* ============= INICIALIZAÇÃO ============= */
-$('btnCart').addEventListener('click', abrirCarrinho);
-$('burger').addEventListener('click', () => $('links').classList.toggle('on'));
-document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => $('links').classList.remove('on')));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { fecharCarrinho(); fecharModalPix(); } });
-
-if (window.location.hash === '#admin') setTimeout(abrirAdmin, 500);
-
-let logoTaps = 0, logoTimer;
-$('logoPrincipal').addEventListener('click', (e) => {
-  logoTaps++;
-  clearTimeout(logoTimer);
-  logoTimer = setTimeout(() => { logoTaps = 0; }, 900);
-  if (logoTaps >= 5) { e.preventDefault(); logoTaps = 0; abrirAdmin(); }
 });
 
-$('adminTrigger').addEventListener('click', abrirAdmin);
-
-$('ano').textContent = new Date().getFullYear();
-atualizarStatus();
-setInterval(atualizarStatus, 60000);
-carregarDoBanco();
-
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW não registrado:', err));
-}
 </script>
 </body>
 </html>
