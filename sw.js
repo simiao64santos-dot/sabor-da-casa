@@ -1,4 +1,4 @@
-const CACHE = 'sabor-da-casa-v9';
+const CACHE = 'sabor-da-casa-v10';
 const ASSETS = [
   './',
   './index.html'
